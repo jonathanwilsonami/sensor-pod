@@ -1,0 +1,9 @@
+pipeline:
+  name: "hello_pipeline"
+  steps:
+    - op: "print"
+      params:
+        message: "Step 1: hello"
+    - op: "print"
+      params:
+        message: "Step 2: today is {date:%Y-%m-%d}"

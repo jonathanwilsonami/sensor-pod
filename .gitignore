@@ -1,0 +1,14 @@
+#### Commands 
+podman info --format '{{.Host.Security.Rootless}}'
+podman ps
+podman build -t sensor-pipeline:0.1 .
+podman images
+
+
+# Need poetry export 
+poetry self add poetry-plugin-export 
+
+poetry export -f requirements.txt --without-hashes -o requirements.txt
+
+# 3) Download wheels into vendor/wheels
+python -m pip download -r requirements.txt -d vendor/wheels

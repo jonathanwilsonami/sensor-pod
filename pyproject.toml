@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "sensor-pipeline"
+version = "0.1.0"
+description = "Minimal config-driven pipeline container demo"
+authors = ["You <you@example.com>"]
+
+# Python package name must use underscores
+packages = [{ include = "sensor_pipeline", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pyyaml = "^6.0.2"
+
+[tool.poetry.scripts]
+# Console script name can keep hyphen
+sensor_pipeline = "sensor_pipeline.main:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+

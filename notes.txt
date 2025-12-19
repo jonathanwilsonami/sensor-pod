@@ -1,0 +1,17 @@
+#### Commands 
+podman ps
+podman build -t sensor-pipeline:0.1 .
+podman images
+
+
+##### Poetry 
+
+pip instal poetry
+poetry self add poetry-plugin-export
+poetry lock
+
+# 2) Export pinned requirements (no hashes keeps it simpler offline)
+poetry export -f requirements.txt --without-hashes -o requirements.txt
+
+# 3) Download wheels into vendor/wheels
+python -m pip download -r requirements.txt -d vendor/wheels
